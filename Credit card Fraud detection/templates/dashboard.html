@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Fraud Analytics Dashboard</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+
+<body>
+
+
+<div class="navbar">
+
+
+<div class="logo">
+
+⚡ FraudGuard AI
+
+</div>
+
+
+
+<div>
+
+<a href="/">Home</a>
+
+<a href="/detect">Detection</a>
+
+<a href="/dashboard">Dashboard</a>
+
+<a href="/performance">Performance</a>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<div class="container">
+
+
+
+<h1>
+Security Analytics Dashboard
+</h1>
+
+
+<p style="color:#94a3b8;margin-top:10px;">
+
+Real-time fraud monitoring and machine learning insights
+
+</p>
+
+
+
+
+
+<br>
+
+
+
+<!-- STAT CARDS -->
+
+
+<div class="stats">
+
+
+<div class="stat-card">
+
+<h2>
+{{stats.total}}
+</h2>
+
+<p>
+Total Transactions
+</p>
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+<h2 style="color:#ef4444">
+
+{{stats.fraud}}
+
+</h2>
+
+<p>
+Fraud Detected
+</p>
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+
+<h2 style="color:#22c55e">
+
+{{stats.safe}}
+
+</h2>
+
+
+<p>
+Legitimate Transactions
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+
+<h2>
+
+{{stats.accuracy}}
+
+</h2>
+
+
+<p>
+Model Accuracy
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<br><br>
+
+
+
+
+
+<!-- CHART AREA -->
+
+
+<div class="dashboard-grid">
+
+
+
+<div class="card">
+
+
+<h2>
+Fraud Distribution
+</h2>
+
+
+<canvas id="fraudChart"></canvas>
+
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Model Comparison
+</h2>
+
+
+<canvas id="modelChart"></canvas>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+<!-- TRANSACTION TABLE -->
+
+
+<div class="card">
+
+
+<h2>
+Recent Transactions
+</h2>
+
+
+
+<table>
+
+
+<tr>
+
+
+<th>
+Transaction ID
+</th>
+
+
+<th>
+Amount
+</th>
+
+
+<th>
+Status
+</th>
+
+
+<th>
+Confidence
+</th>
+
+
+<th>
+Date
+</th>
+
+
+
+</tr>
+
+
+
+
+
+{% for t in transactions %}
+
+
+<tr>
+
+
+<td>
+{{t[0]}}
+</td>
+
+
+<td>
+₹ {{t[1]}}
+</td>
+
+
+
+<td>
+
+{{t[2]}}
+
+</td>
+
+
+
+<td>
+
+{{t[3]}} %
+
+</td>
+
+
+
+<td>
+
+{{t[4]}}
+
+</td>
+
+
+
+</tr>
+
+
+
+{% endfor %}
+
+
+
+
+</table>
+
+
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+new Chart(
+
+document.getElementById(
+'fraudChart'
+),
+
+
+{
+
+type:'doughnut',
+
+
+data:{
+
+
+labels:[
+
+'Fraud',
+
+'Safe'
+
+],
+
+
+datasets:[{
+
+data:[
+
+{{stats.fraud}},
+
+{{stats.safe}}
+
+]
+
+
+}]
+
+
+},
+
+
+options:{
+
+responsive:true
+
+}
+
+
+}
+
+);
+
+
+
+
+
+
+
+
+new Chart(
+
+document.getElementById(
+'modelChart'
+),
+
+
+{
+
+type:'bar',
+
+
+data:{
+
+
+labels:[
+
+'Logistic Regression',
+
+'Random Forest',
+
+'XGBoost'
+
+],
+
+
+datasets:[{
+
+
+label:'Accuracy %',
+
+
+data:[
+
+95.2,
+
+97.8,
+
+99.1
+
+]
+
+
+}]
+
+
+},
+
+
+options:{
+
+
+responsive:true,
+
+
+scales:{
+
+
+y:{
+
+beginAtZero:true,
+
+max:100
+
+}
+
+}
+
+
+}
+
+
+}
+
+);
+
+
+
+</script>
+
+
+
+
+
+</body>
+
+
+</html>

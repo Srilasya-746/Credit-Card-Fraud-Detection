@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Fraud Detection</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="navbar">
+
+<div class="logo">
+⚡ FraudGuard AI
+</div>
+
+
+<div>
+
+<a href="/">Home</a>
+
+<a href="/detect">Detection</a>
+
+<a href="/dashboard">Dashboard</a>
+
+<a href="/performance">Performance</a>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="container">
+
+
+<div class="card form-container">
+
+
+<h1>
+Transaction Risk Analyzer
+</h1>
+
+
+<p style="color:#94a3b8;margin-top:10px;">
+
+Enter transaction details to analyze fraud probability
+
+</p>
+
+
+
+<br>
+
+
+
+<form method="POST">
+
+
+
+<div class="form-grid">
+
+
+
+<div>
+
+<label>
+Transaction Amount
+</label>
+
+<input
+
+type="number"
+
+step="any"
+
+name="amount"
+
+placeholder="Enter amount"
+
+required>
+
+</div>
+
+
+
+
+
+<div>
+
+<label>
+Transaction Category
+</label>
+
+<input
+
+type="number"
+
+name="category"
+
+placeholder="Category ID"
+
+required>
+
+</div>
+
+
+
+
+
+<div>
+
+<label>
+City
+</label>
+
+<input
+
+type="text"
+
+name="city"
+
+placeholder="Enter city"
+
+required>
+
+</div>
+
+
+
+
+
+<div>
+
+<label>
+State
+</label>
+
+<input
+
+type="text"
+
+name="state"
+
+placeholder="Enter state"
+
+required>
+
+</div>
+
+
+
+
+
+<div>
+
+<label>
+Transaction Date
+</label>
+
+<input
+
+type="text"
+
+name="date"
+
+placeholder="DD-MM-YYYY"
+
+required>
+
+</div>
+
+
+
+
+
+<div>
+
+<label>
+Transaction Time
+</label>
+
+<input
+
+type="text"
+
+name="time"
+
+placeholder="HH:MM"
+
+required>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<button type="submit">
+
+🔍 Analyze Transaction
+
+</button>
+
+
+
+</form>
+
+
+
+
+
+
+{% if prediction %}
+
+
+
+<div class="result">
+
+
+<h2>
+
+{{prediction}}
+
+</h2>
+
+
+
+<br>
+
+
+<h3>
+
+Confidence Score :
+{{confidence}} %
+
+</h3>
+
+
+
+<br>
+
+
+<p>
+
+Analysis Date :
+{{timestamp}}
+
+</p>
+
+
+
+</div>
+
+
+
+{% endif %}
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</body>
+
+</html>
